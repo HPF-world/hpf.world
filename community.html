@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Community &amp; Contact | HPF</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container navrow">
+        <a class="brand" href="index.html" aria-label="Home"><div class="mark">HPF</div><div class="brandname">HUMAN PURPOSE FOUNDATION<span>Explore the framework</span></div></a>
+        <nav class="navlinks" aria-label="Main navigation">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="about.html">About the Foundation</a>
+          <a class="nav-link" href="framework.html">The Framework</a>
+          <a class="nav-link" href="research.html">Research &amp; Status</a>
+          <a class="nav-link" href="applications.html">Applications</a>
+          <a class="nav-link" href="insights.html">Insights &amp; Stories</a>
+          <a class="nav-link active" href="community.html">Community</a>
+        </nav>
+        <button class="navtoggle" id="navtoggle" aria-expanded="false">☰ Menu</button>
+      </div>
+      <nav class="container mobilelinks" id="mobilelinks" aria-label="Mobile navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About the Foundation</a>
+        <a class="nav-link" href="framework.html">The Framework</a>
+        <a class="nav-link" href="research.html">Research &amp; Status</a>
+        <a class="nav-link" href="applications.html">Applications</a>
+        <a class="nav-link" href="insights.html">Insights &amp; Stories</a>
+        <a class="nav-link active" href="community.html">Community</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="pagehero">
+        <div class="container">
+          <div class="eyebrow">Section 06</div>
+          <h1>Community &amp; Contact</h1>
+          <p>Invite careful questions, constructive criticism, collaboration, and dialogue. Keep the route for contact clear and the handling of feedback transparent.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="feedbackbox">
+            <div class="eyebrow">Team review / demo feedback</div>
+            <h2>Help improve this concept.</h2>
+            <p class="bodycopy">Use this local form during the meeting. It does not send or store your feedback; it creates a preview you can copy into your meeting notes.</p>
+            <label for="topic">What are you reviewing?</label>
+            <select id="topic">
+              <option>Homepage design and first impression</option>
+              <option>Foundation vs Framework distinction</option>
+              <option>Canonical diagram</option>
+              <option>7–6–5–4–3–2–1 table</option>
+              <option>49-subdomain structure</option>
+              <option>Navigation and page architecture</option>
+              <option>Content accuracy / source alignment</option>
+              <option>Other</option>
+            </select>
+            <label for="rating">Overall direction</label>
+            <select id="rating">
+              <option>Strong direction — refine details</option>
+              <option>Promising — needs significant changes</option>
+              <option>Not the right direction</option>
+              <option>Need more discussion</option>
+            </select>
+            <label for="feedback">Notes / requested changes</label>
+            <textarea id="feedback" placeholder="What should we keep, change, remove, or add?"></textarea>
+            <div class="actions">
+              <button class="btn primary" id="makefeedback" type="button">Create feedback summary</button>
+              <button class="btn outline" id="clearfeedback" type="button">Clear</button>
+            </div>
+            <div id="feedbackresult" class="feedbackresult" aria-live="polite"></div>
+          </div>
+
+          <div class="source-note" style="margin-top: 20px;">Before launch, insert verified official contact details, privacy policy, accessibility statement where appropriate, and working links to the Foundation’s official channels.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footergrid">
+          <div>
+            <div class="brand" style="color:white"><div class="mark" style="background:#f4f7f1;color:#173f35">HPF</div><div class="brandname" style="color:white">HUMAN PURPOSE FOUNDATION<span style="color:#b8ccc0">WEBSITE CONCEPT</span></div></div>
+            <p>A public communication hub for the Foundation, the Framework, its applications, and its open questions.</p>
+          </div>
+          <div><h3>Organization</h3><a href="about.html">About the Foundation</a><a href="community.html">Contact &amp; Community</a></div>
+          <div><h3>Explore HPF</h3><a href="framework.html">The Framework</a><a href="research.html">Research &amp; Status</a><a href="applications.html">Applications</a></div>
+          <div><h3>Communication</h3><a href="insights.html">Insights &amp; Stories</a><p>Canonical sources govern HPF meaning. The website communicates that meaning; it does not replace the sources.</p></div>
+        </div>
+        <div class="footbottom"><span>Team review prototype · Not a production deployment</span><span>Structure · Provenance · Epistemic clarity</span></div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
