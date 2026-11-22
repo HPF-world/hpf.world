@@ -19,6 +19,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const isOpen = mobileLinks.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(isOpen));
     });
+
+    mobileLinks.querySelectorAll('.nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileLinks.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
   }
 
   const domainButtons = document.querySelectorAll('.domain');
@@ -76,5 +83,25 @@ document.addEventListener('DOMContentLoaded', () => {
       if (feedback) feedback.value = '';
       if (result) result.textContent = '';
     });
+  }
+
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const revealTargets = document.querySelectorAll('.hero-grid > *, .value-card, .tile, .journey-card, .status, .whitecard, .cyclecard');
+
+    revealTargets.forEach((element, index) => {
+      element.classList.add('reveal-item');
+      element.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 70}ms`);
+    });
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px' });
+
+    revealTargets.forEach((element) => revealObserver.observe(element));
   }
 });
