@@ -104,4 +104,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
     revealTargets.forEach((element) => revealObserver.observe(element));
   }
+
+  const cycleSequence = [6, 0, 1, 2, 3, 4, 5, 6];
+
+  document.querySelectorAll('.primary-cycle').forEach((cycle) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const domains = Array.from(cycle.querySelectorAll('.cycle-domain'));
+    const arrows = Array.from(cycle.querySelectorAll('.cycle-arrows path'));
+
+    if (!domains.length) return;
+
+    let step = 0;
+
+    const showStep = () => {
+      const activeIndex = cycleSequence[step];
+
+      domains.forEach((domain) => {
+        domain.classList.toggle('is-active', Number(domain.dataset.domain) === activeIndex);
+      });
+
+      arrows.forEach((arrow, index) => {
+        arrow.classList.toggle('is-active', index === activeIndex);
+      });
+
+      step = (step + 1) % cycleSequence.length;
+    };
+
+    showStep();
+    window.setInterval(showStep, 1500);
+  });
 });
