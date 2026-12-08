@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import "./PrimaryCycle.css";
+import "./Primarycycle.css";
 
 const names = ["Repeat", "Observe", "Understand", "Think", "Decide", "Perform", "Experience"];
 const colors = ["violet", "indigo", "blue", "green", "yellow", "orange", "red"];
