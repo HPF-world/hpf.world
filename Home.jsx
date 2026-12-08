@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import "./style.css";
 import PrimaryCycle from "./HPFPrimaryCycle.jsx";
+import logoUrl from "./LogoHPF.png";
 
 const navItems = [
   { href: "index.html", label: "Home" },
@@ -67,7 +68,7 @@ export default function HomePage() {
         <div className="container navrow">
           <a className="brand" href="index.html" aria-label="Home">
             <div className="mark">
-              <img src="LogoHPF.png" alt="HPF Logo" />
+              <img src={logoUrl} alt="HPF Logo" />
             </div>
             <div className="brandname">
               HUMAN PURPOSE FOUNDATION
@@ -327,7 +328,7 @@ export default function HomePage() {
             <div>
               <div className="brand" style={{ color: "white" }}>
                 <div className="mark" style={{ background: "#f4f7f1", color: "#173f35" }}>
-                  <img src="LogoHPF.png" alt="HPF Logo" />
+                  <img src={logoUrl} alt="HPF Logo" />
                 </div>
                 <div className="brandname" style={{ color: "white" }}>
                   HUMAN PURPOSE FOUNDATION
