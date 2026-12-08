@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import "./style.css";
-import PrimaryCycle from "./HPF Primary Cycle.jsx";
+import PrimaryCycle from "./HPFPrimaryCycle.jsx";
 
 const navItems = [
   { href: "index.html", label: "Home" },
