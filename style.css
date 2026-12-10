@@ -1,16 +1,16 @@
 :root {
-  --forest: #173f35;
-  --forest-2: #24594a;
-  --sage: #719787;
-  --mint: #e9f1eb;
-  --paper: #f8f8f4;
-  --ink: #121212;
-  --muted: #343434;
-  --line: #dce5dd;
-  --gold: #c5a66a;
-  --white: #ffffff;
-  --shadow: 0 16px 45px rgba(23, 63, 53, 0.08);
-  --soft-shadow: 0 12px 30px rgba(19, 42, 35, 0.08);
+  --forest: #12305a;
+  --forest-2: #173a67;
+  --sage: #7e96b1;
+  --mint: #fffaf0;
+  --paper: #f7f1df;
+  --ink: #12305a;
+  --muted: #4c6079;
+  --line: #d8cfae;
+  --gold: #d8c795;
+  --white: #fffaf0;
+  --shadow: 0 16px 45px rgba(18, 48, 90, 0.10);
+  --soft-shadow: 0 12px 30px rgba(18, 48, 90, 0.08);
 }
 
 * { box-sizing: border-box; }
@@ -19,8 +19,8 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: linear-gradient(180deg, #fdfdfb 0%, var(--paper) 100%);
-  color: var(--ink);
+  background: #f7f1df;
+  color: #12305a;
   font-family: Inter, "Segoe UI", sans-serif;
   line-height: 1.55;
 }
@@ -70,7 +70,7 @@ textarea:focus-visible {
 }
 
 .header {
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(247, 241, 223, 0.96);
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
@@ -805,9 +805,10 @@ h3 {
 }
 
 .footer {
-  background: #111111;
+  background: #f7f1df;
   color: var(--white);
   padding: 46px 0 22px;
+  border-top: 1px solid #d8cfae;
 }
 
 .footer .brandname,
@@ -2253,4 +2254,22 @@ summary,
   background: transparent !important;
   border-radius: 0;
   box-shadow: none;
+}
+
+/* Site-wide cream and dark-blue art direction */
+body { background: #f7f1df; color: #12305a; }
+.header { background: rgba(247, 241, 223, 0.96); border-bottom-color: #d8cfae; }
+.home-page, .home-page .hero, .organization-section, .structure-section, .cycle-section, .trust-section, .engage-section { background: #f7f1df; }
+.organization-card, .home-page .domain-grid, .home-page .domain-detail, .status-card, .hierarchy-list, .reflection-card { background: #fffaf0; border-color: #d8cfae; }
+.organization-card.framework-card, .home-page .domain.selected, .formula-panel, .engage-section, .engage-links { background: #12305a; border-color: #12305a; color: #fffaf0; }
+.brandname, .nav-link, .hero-kicker, .landing-heading h2, .engage-heading h2, .organization-card h3, .status-card h3, .reflection-card blockquote { color: #12305a; }
+.btn.primary, .btn.primary span, .engage-links .btn.primary, .engage-links .btn.primary span { background: #12305a; color: #fffaf0 !important; border-color: #12305a; }
+.footer { background: #f7f1df; border-top: 1px solid #d8cfae; }
+
+body.home-page { scroll-snap-type: y mandatory; }
+.home-page .hero, .home-page .landing-section { scroll-snap-align: start; scroll-snap-stop: always; min-height: calc(100vh - 82px); }
+.home-page .landing-section { display: flex; align-items: center; }
+@media (max-width: 940px) {
+  body.home-page { scroll-snap-type: y proximity; }
+  .home-page .hero, .home-page .landing-section { min-height: auto; }
 }

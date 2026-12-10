@@ -18,13 +18,13 @@ export default function PrimaryCycle() {
       ST = (2 * Math.PI) / N,
       A0 = -Math.PI / 2;
 
-    const S0 = 1.6,
-      STEP = 1.5,
-      GL = 10.9,
-      C1 = 14,
-      CS = 1.1,
-      DUR = 21,
-      SKIP = 1.1;
+    const S0 = 1.1,
+      STEP = 1.1,
+      C1 = 10,
+      CS = 0.8,
+      DUR = 14,
+      SKIP = 1.1,
+      SPEED = 1.75;
     let intro = true;
 
     const clamp = (v) => Math.max(0, Math.min(1, v));
@@ -59,22 +59,6 @@ export default function PrimaryCycle() {
         const scale = (0.92 + 0.08 * own) * (1 - 0.12 * pr);
         setBox(k, -steps - coll, o, scale);
       }
-
-      for (let k = 0; k <= N; k++) {
-        const d = (t - GL - k * 0.26) / 0.8;
-        const w = d > 0 && d < 1 ? Math.sin(d * Math.PI) : 0;
-        const e = inners.current[k % N].firstChild;
-        if (k < N) e.style.filter = "";
-        if (w > 0) e.style.filter = "drop-shadow(0 0 " + 16 * w + "px var(--glow))";
-      }
-
-      for (let j = 1; j < N; j++) {
-        const d2 = (t - C1 - (j - 1) * CS - 0.7) / 0.6;
-        if (d2 > 0 && d2 < 1) {
-          inners.current[0].firstChild.style.filter =
-            "drop-shadow(0 0 " + 12 * Math.sin(d2 * Math.PI) + "px var(--glow))";
-        }
-      }
     }
 
     let t = 0,
@@ -82,7 +66,7 @@ export default function PrimaryCycle() {
       raf = 0;
 
     function frame(now) {
-      if (last !== null) t += (now - last) / 1000;
+      if (last !== null) t += ((now - last) / 1000) * SPEED;
       if (t >= DUR) {
         t = SKIP;
         intro = false;
